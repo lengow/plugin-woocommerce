@@ -77,6 +77,7 @@ class Lengow_Admin_Products extends WP_List_Table {
 	 * Process Post Parameters.
 	 */
 	public static function post_process() {
+		Lengow_Admin_Security::authorize_post_process();
 		$locale = new Lengow_Translation();
 		$action = isset( $_POST['do_action'] ) ? sanitize_text_field( $_POST['do_action'] ) : false;
 		if ( $action ) {

@@ -18,6 +18,7 @@
 
 (function ($) {
     $(document).ready(function () {
+        var nonce = window.lengowAdmin && window.lengowAdmin.nonce ? window.lengowAdmin.nonce : '';
         /**
          * Resend action or resynchronize order.
          */
@@ -29,6 +30,7 @@
                     action: 'post_process_order_box',
                     do_action: $(this).attr('data-action'),
                     order_lengow_id: $(this).attr('data-id'),
+                    security: nonce,
                 };
                 $.ajax({
                     url: ajaxurl,
@@ -52,6 +54,7 @@
                     action: 'post_process_order_box',
                     do_action: $(this).attr('data-action'),
                     order_lengow_id: $(this).attr('data-id'),
+                    security: nonce,
                 };
                 $.ajax({
                     url: ajaxurl,

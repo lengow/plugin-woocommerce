@@ -77,8 +77,6 @@ class Lengow_Main {
 	 * @var array Lengow Authorized IPs.
 	 */
 	private static $ips_lengow = array(
-		'127.0.0.1',
-		'10.0.4.150',
 		'46.19.183.204',
 		'46.19.183.217',
 		'46.19.183.218',
@@ -152,16 +150,11 @@ class Lengow_Main {
 	 * @return boolean
 	 */
 	public static function check_webservice_access( $token ) {
-		if ( ! (bool) Lengow_Configuration::get( Lengow_Configuration::AUTHORIZED_IP_ENABLED )
-			&& self::check_token( $token )
-		) {
-			return true;
-		}
-		if ( self::check_ip() ) {
-			return true;
+		if ( (bool) Lengow_Configuration::get( Lengow_Configuration::AUTHORIZED_IP_ENABLED ) ) {
+			return self::check_ip();
 		}
 
-		return false;
+		return self::check_token( $token );
 	}
 
 	/**

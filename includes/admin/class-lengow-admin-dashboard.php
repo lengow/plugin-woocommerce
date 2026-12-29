@@ -67,6 +67,7 @@ class Lengow_Admin_Dashboard {
 	 * Process Post Parameters.
 	 */
 	public static function post_process() {
+		Lengow_Admin_Security::authorize_post_process();
 		$data   = array();
 		$action = isset( $_POST['do_action'] ) ? sanitize_text_field( $_POST['do_action'] ) : false;
 		if ( $action ) {

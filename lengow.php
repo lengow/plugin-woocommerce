@@ -153,6 +153,7 @@ if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', g
 				include_once 'includes/class-lengow-toolbox-element.php';
 				include_once 'includes/class-lengow-translation.php';
 				include_once 'includes/admin/class-lengow-admin.php';
+				include_once 'includes/admin/class-lengow-admin-security.php';
 				include_once 'includes/admin/class-lengow-admin-connection.php';
 				include_once 'includes/admin/class-lengow-admin-dashboard.php';
 				include_once 'includes/admin/class-lengow-admin-help.php';
@@ -200,11 +201,21 @@ if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', g
 				}
 				switch ( $download ) {
 					case 'download':
-						$date = isset( $_GET[ Lengow_Log::LOG_DATE ] ) ? sanitize_text_field( $_GET[ Lengow_Log::LOG_DATE ] ) : null;
-						Lengow_Log::download( $date );
+						$can_download = current_user_can( 'manage_woocommerce' )
+							&& isset( $_GET['_wpnonce'] )
+							&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'lengow_download_logs' );
+						if ( $can_download ) {
+							$date = isset( $_GET[ Lengow_Log::LOG_DATE ] ) ? sanitize_text_field( $_GET[ Lengow_Log::LOG_DATE ] ) : null;
+							Lengow_Log::download( $date );
+						}
 						break;
 					case 'download_all':
-						Lengow_Log::download();
+						$can_download = current_user_can( 'manage_woocommerce' )
+							&& isset( $_GET['_wpnonce'] )
+							&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'lengow_download_logs' );
+						if ( $can_download ) {
+							Lengow_Log::download();
+						}
 						break;
 				}
 				$this->lengow_admin = new Lengow_Admin();
@@ -365,8 +376,12 @@ if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', g
 				)
 			);
 			wp_enqueue_script( 'lengow_admin_js' );
-			// must be added to instantiate admin-ajax.php.
-			wp_add_inline_script( 'lengow_admin_js', 'ajaxurl', admin_url( 'admin-ajax.php' ) );
+			wp_add_inline_script(
+				'lengow_admin_js',
+				'window.lengowAdmin = window.lengowAdmin || {}; window.lengowAdmin.nonce = "'
+				. esc_js( wp_create_nonce( 'lengow_admin_post_process' ) ) . '";',
+				'before'
+			);
 		}
 
 		/**
