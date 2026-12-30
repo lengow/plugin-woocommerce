@@ -18,7 +18,7 @@ class Lengow_Admin_Security {
 	 *
 	 * @return bool
 	 */
-	public static function authorize_post_process(): bool {
+	public static function authorize_post_process() {
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
 			wp_send_json_error( array( 'message' => 'Forbidden' ), 403 );
 		}
