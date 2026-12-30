@@ -18,12 +18,13 @@
 
 (function ($) {
     $(document).ready(function () {
-        var nonce = window.lengowAdmin && window.lengowAdmin.nonce ? window.lengowAdmin.nonce : '';
+        var fallbackNonce = window.lengowAdmin && window.lengowAdmin.nonce ? window.lengowAdmin.nonce : '';
         /**
          * Resend action or resynchronize order.
          */
         $(document).on('click', '#lgw-order-resend, #lgw-order-synchronize', function () {
             if (confirm($(this).attr('data-message'))) {
+                var nonce = $(this).attr('data-security') || fallbackNonce;
                 var success = $(this).attr('data-success');
                 var error = $(this).attr('data-error');
                 var data = {
@@ -49,6 +50,7 @@
          */
         $(document).on('click', '#lgw-order-reimport', function () {
             if (confirm($(this).attr('data-message'))) {
+                var nonce = $(this).attr('data-security') || fallbackNonce;
                 var error = $(this).attr('data-error');
                 var data = {
                     action: 'post_process_order_box',

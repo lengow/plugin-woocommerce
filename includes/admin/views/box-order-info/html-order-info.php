@@ -162,6 +162,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 </div>
 
 <!-- ACTION BUTTONS -->
+<?php $post_process_nonce = wp_create_nonce( 'lengow_admin_post_process' ); ?>
 <?php if ( ! $debug_mode ) : ?>
 	<div id="lgw-box-order-buttons">
 		<?php if ( $can_send_action ) : ?>
@@ -181,6 +182,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					data-error="<?php echo esc_attr( $locale->t( 'order.screen.resend_action_error' ) ); ?>"
 					data-action="resend_<?php echo esc_attr( $action_type ); ?>"
 					data-id="<?php echo esc_attr( $order_lengow->id ); ?>"
+					data-security="<?php echo esc_attr( $post_process_nonce ); ?>"
 					type="button">
 				<?php echo esc_html( $locale->t( 'order.screen.resend_action' ) ); ?>
 			</button>
@@ -193,6 +195,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				data-error="<?php echo esc_attr( $locale->t( 'order.screen.synchronize_action_error' ) ); ?>"
 				data-action="synchronize"
 				data-id="<?php echo esc_attr( $order_lengow->id ); ?>"
+				data-security="<?php echo esc_attr( $post_process_nonce ); ?>"
 				type="button">
 			<?php echo esc_html( $locale->t( 'order.screen.synchronize_id' ) ); ?>
 		</button>
@@ -202,6 +205,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				data-error="<?php echo esc_attr( $locale->t( 'order.screen.cancel_and_reimport_action_error' ) ); ?>"
 				data-action="reimport"
 				data-id="<?php echo esc_attr( $order_lengow->id ); ?>"
+				data-security="<?php echo esc_attr( $post_process_nonce ); ?>"
 				type="button">
 			<?php echo esc_html( $locale->t( 'order.screen.cancel_and_reimport' ) ); ?>
 		</button>
