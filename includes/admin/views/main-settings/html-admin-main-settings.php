@@ -18,6 +18,7 @@ $list_file = Lengow_Log::get_paths();
 	<?php endif; ?>
 	<form class="lengow_form" method="POST">
 		<input type="hidden" name="action" value="process">
+		<?php wp_nonce_field( 'lengow_main_settings_process' ); ?>
 		<div class="lgw-box">
 			<h2><?php echo esc_html( $locale->t( 'global_setting.screen.notification_alert_title' ) ); ?></h2>
 			<div class="form-group">

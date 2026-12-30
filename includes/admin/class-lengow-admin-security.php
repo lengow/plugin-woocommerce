@@ -30,4 +30,50 @@ class Lengow_Admin_Security {
 
 		return true;
 	}
+
+	/**
+	 * Validate current user and nonce for admin forms (POST).
+	 *
+	 * @param string $nonce_action Nonce action.
+	 * @param string $nonce_name Nonce key.
+	 *
+	 * @return bool
+	 */
+	public static function authorize_admin_post_process( $nonce_action, $nonce_name = '_wpnonce' ) {
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			wp_die( esc_html__( 'Forbidden', 'lengow' ), '', array( 'response' => 403 ) );
+		}
+
+		$nonce = isset( $_POST[ $nonce_name ] )
+			? sanitize_text_field( wp_unslash( $_POST[ $nonce_name ] ) )
+			: '';
+		if ( ! wp_verify_nonce( $nonce, $nonce_action ) ) {
+			wp_die( esc_html__( 'Invalid nonce', 'lengow' ), '', array( 'response' => 403 ) );
+		}
+
+		return true;
+	}
+
+	/**
+	 * Validate current user and nonce for admin GET actions.
+	 *
+	 * @param string $nonce_action Nonce action.
+	 * @param string $nonce_name Nonce key.
+	 *
+	 * @return bool
+	 */
+	public static function authorize_admin_get_process( $nonce_action, $nonce_name = '_wpnonce' ) {
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			wp_die( esc_html__( 'Forbidden', 'lengow' ), '', array( 'response' => 403 ) );
+		}
+
+		$nonce = isset( $_GET[ $nonce_name ] )
+			? sanitize_text_field( wp_unslash( $_GET[ $nonce_name ] ) )
+			: '';
+		if ( ! wp_verify_nonce( $nonce, $nonce_action ) ) {
+			wp_die( esc_html__( 'Invalid nonce', 'lengow' ), '', array( 'response' => 403 ) );
+		}
+
+		return true;
+	}
 }

@@ -51,6 +51,7 @@ class Lengow_Admin_Order_Settings {
 		}
 		switch ( $action ) {
 			case 'process':
+				Lengow_Admin_Security::authorize_admin_post_process( 'lengow_order_settings_process' );
 				foreach ( $_POST as $key => $value ) {
 					if ( 'on' === $value ) {
 						$value = 1;
