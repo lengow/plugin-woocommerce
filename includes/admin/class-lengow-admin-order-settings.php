@@ -52,8 +52,9 @@ class Lengow_Admin_Order_Settings {
 		switch ( $action ) {
 			case 'process':
 				Lengow_Admin_Security::authorize_admin_post_process( 'lengow_order_settings_process' );
+				$configuration_keys = Lengow_Configuration::get_keys();
 				foreach ( $_POST as $key => $value ) {
-					if ( in_array( $key, array( 'action', '_wpnonce', '_wp_http_referer' ), true ) ) {
+					if ( ! isset( $configuration_keys[ $key ] ) ) {
 						continue;
 					}
 					if ( 'on' === $value ) {
