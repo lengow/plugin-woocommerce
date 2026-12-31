@@ -18,6 +18,7 @@
 
 (function ($) {
     $(document).ready(function () {
+        var nonce = window.lengowAdmin && window.lengowAdmin.nonce ? window.lengowAdmin.nonce : '';
         /**
          * Switch toggle.
          */
@@ -69,6 +70,7 @@
             var data = {
                 action: 'post_process_dashboard',
                 do_action: 'remind_me_later',
+                security: nonce,
             };
             $.post(ajaxurl, data, function() {
                 var modalBox = $('#upgrade-plugin.is-open');

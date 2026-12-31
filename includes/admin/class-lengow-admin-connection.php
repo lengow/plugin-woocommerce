@@ -42,6 +42,7 @@ class Lengow_Admin_Connection {
 	 * Process Post Parameters.
 	 */
 	public static function post_process() {
+		Lengow_Admin_Security::authorize_post_process();
 		$locale       = new Lengow_Translation();
 		$plugin_links = Lengow_Sync::get_plugin_links( get_locale() );
 		$action       = isset( $_POST['do_action'] ) ? sanitize_text_field( $_POST['do_action'] ) : false;

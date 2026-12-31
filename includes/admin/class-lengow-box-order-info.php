@@ -89,6 +89,7 @@ class Lengow_Box_Order_Info {
 	 * Process for ajax actions.
 	 */
 	public static function post_process() {
+		Lengow_Admin_Security::authorize_post_process();
 		$data         = array();
 		$action       = sanitize_text_field( $_POST['do_action'] );
 		$order_lengow = new Lengow_Order( (int) sanitize_text_field( $_POST['order_lengow_id'] ) );

@@ -22,6 +22,7 @@ $max_import_days  = Lengow_Import::MAX_INTERVAL_TIME / 86400;
 		<?php endif; ?>
 		<form class="lengow_form" method="POST">
 			<input type="hidden" name="action" value="process">
+			<?php wp_nonce_field( 'lengow_order_settings_process' ); ?>
 			<div class="lgw-box">
 				<h2><?php echo esc_html( $locale->t( 'order_setting.screen.order_status_title' ) ); ?></h2>
 				<p><?php echo esc_html( $locale->t( 'order_setting.screen.order_status_description' ) ); ?></p>

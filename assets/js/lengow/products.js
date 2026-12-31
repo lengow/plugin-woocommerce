@@ -18,6 +18,7 @@
 
 (function ($) {
     $(document).ready(function () {
+        var nonce = window.lengowAdmin && window.lengowAdmin.nonce ? window.lengowAdmin.nonce : '';
         /**
          * Refresh total product/product exported.
          *
@@ -39,7 +40,8 @@
                     // action call php function
                     action: 'post_process_products',
                     state: state ? 1 : 0,
-                    do_action: action
+                    do_action: action,
+                    security: nonce
                 };
 
             $.ajax({
@@ -75,7 +77,8 @@
                     action: 'post_process_products',
                     state: state ? 1 : 0,
                     do_action: action,
-                    id_product: id_product
+                    id_product: id_product,
+                    security: nonce
                 };
             $.ajax({
                 url: ajaxurl,
@@ -120,7 +123,8 @@
                 do_action: do_action,
                 export_action: export_action,
                 select_all: check,
-                product: products
+                product: products,
+                security: nonce
             };
             if (!check || (check && confirm(message))) {
                 $.ajax({

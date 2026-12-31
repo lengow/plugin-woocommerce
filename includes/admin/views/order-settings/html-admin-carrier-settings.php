@@ -5,7 +5,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-Lengow_Admin_Order_Settings::post_process();
+Lengow_Admin_Carrier_Settings::post_process();
 $keys             = Lengow_Configuration::get_keys();
 $values           = Lengow_Configuration::get_all_values();
 $order_statuses   = Lengow_Main::get_order_statuses();
@@ -51,6 +51,7 @@ function lgw_print_carrier_options( array $carriers, ?string $selected = null, b
 		<?php endif; ?>
 		<form class="lengow_form" method="POST">
 			<input type="hidden" name="action" value="process">
+			<?php wp_nonce_field( 'lengow_carrier_settings_process' ); ?>
             <div class="lgw-box">
                 <h2><?php echo esc_html( $locale->t( 'carrier_setting.screen.default_shipping_method_title' ) ); ?></h2>
                 <p><?php echo esc_html( $locale->t( 'carrier_setting.screen.default_shipping_method_description' ) ); ?></p>

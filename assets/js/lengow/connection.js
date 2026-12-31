@@ -18,6 +18,7 @@
 
 (function($) {
     $(document).ready(function() {
+        var nonce = window.lengowAdmin && window.lengowAdmin.nonce ? window.lengowAdmin.nonce : '';
 
         var connectionContent = $('#lgw-connection-content');
 
@@ -26,6 +27,7 @@
             var data = {
                 action: 'post_process_connection',
                 do_action: 'go_to_credentials',
+                security: nonce,
             };
             $.post(ajaxurl, data, function(response) {
                 $('#lgw-connection-content').html(response);
@@ -39,6 +41,7 @@
                 action: 'post_process_connection',
                 do_action: 'go_to_catalog',
                 retry: retry,
+                security: nonce,
             };
             $.post(ajaxurl, data, function(response) {
                 $('#lgw-connection-content').html(response);
@@ -73,6 +76,7 @@
                 do_action: 'connect_cms',
                 access_token: accessToken.val(),
                 secret: secret.val(),
+                security: nonce,
             };
             $.post(ajaxurl, data, function(response) {
                 $('#lgw-connection-content').html(response);
@@ -97,6 +101,7 @@
                 action: 'post_process_connection',
                 do_action: 'link_catalogs',
                 catalog_selected: catalogSelected,
+                security: nonce,
             };
             $.post(ajaxurl, data, function(response) {
                 var success;

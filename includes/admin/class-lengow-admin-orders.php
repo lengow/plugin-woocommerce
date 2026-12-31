@@ -66,6 +66,7 @@ class Lengow_Admin_Orders extends WP_List_Table {
 	 * Process Post Parameters.
 	 */
 	public static function post_process() {
+		Lengow_Admin_Security::authorize_post_process();
 		$action = isset( $_POST['do_action'] ) ? sanitize_text_field( $_POST['do_action'] ) : false;
 		if ( $action ) {
 			switch ( $action ) {

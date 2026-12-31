@@ -18,6 +18,7 @@
 
 (function ($) {
     $(document).ready(function () {
+        var nonce = window.lengowAdmin && window.lengowAdmin.nonce ? window.lengowAdmin.nonce : '';
 
         load_filter_link(get_request_params());
         load_reload();
@@ -29,7 +30,8 @@
         $('#lengow_import_orders').on('click', function () {
             var data = {
                 action: 'post_process_orders',
-                do_action: 'import_all'
+                do_action: 'import_all',
+                security: nonce
             };
             var request_params = get_request_params();
 
@@ -67,7 +69,8 @@
             var data = {
                 action: 'post_process_orders',
                 do_action: do_action,
-                order_id: $(this).attr('data-order')
+                order_id: $(this).attr('data-order'),
+                security: nonce
             };
             $('.lengow_tooltip').fadeOut(150);
             $('#lengow_charge_import_order').fadeIn(150);
@@ -108,7 +111,8 @@
             var data = {
                 action: 'post_process_orders',
                 do_action: do_action,
-                orders: orders
+                orders: orders,
+                security: nonce
             };
             $.ajax({
                 url: ajaxurl,

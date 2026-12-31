@@ -50,7 +50,12 @@ class Lengow_Admin_Main_Settings {
 		}
 		switch ( $action ) {
 			case 'process':
+				Lengow_Admin_Security::authorize_admin_post_process( 'lengow_main_settings_process' );
+				$configuration_keys = Lengow_Configuration::get_keys();
 				foreach ( $_POST as $key => $value ) {
+					if ( ! isset( $configuration_keys[ $key ] ) ) {
+						continue;
+					}
 					if ( 'on' === $value ) {
 						$value = 1;
 					}

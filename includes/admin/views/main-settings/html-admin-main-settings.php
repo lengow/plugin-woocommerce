@@ -18,6 +18,7 @@ $list_file = Lengow_Log::get_paths();
 	<?php endif; ?>
 	<form class="lengow_form" method="POST">
 		<input type="hidden" name="action" value="process">
+		<?php wp_nonce_field( 'lengow_main_settings_process' ); ?>
 		<div class="lgw-box">
 			<h2><?php echo esc_html( $locale->t( 'global_setting.screen.notification_alert_title' ) ); ?></h2>
 			<div class="form-group">
@@ -212,12 +213,12 @@ $list_file = Lengow_Log::get_paths();
 					<?php echo esc_html( $locale->t( 'global_setting.screen.please_choose_log' ) ); ?>
 				</option>
 				<?php foreach ( $list_file as $file ) : ?>
-					<option value="<?php echo esc_url( admin_url( 'admin.php?page=lengow&tab=lengow_settings' ) ); ?>&action=download&date=<?php echo esc_attr( $file[ Lengow_Log::LOG_DATE ] ); ?>">
+					<option value="<?php echo esc_url( wp_nonce_url( admin_url( 'admin.php?page=lengow&tab=lengow_settings&action=download&date=' . urlencode( $file[ Lengow_Log::LOG_DATE ] ) ), 'lengow_download_logs' ) ); ?>">
 						<?php echo esc_html( date_format( date_create( $file[ Lengow_Log::LOG_DATE ] ), 'd F Y' ) ); ?></option>
 				<?php endforeach; ?>
 				<?php if ( ! empty( $list_file ) ) : ?>
 					<option
-							value="<?php echo esc_url( admin_url( 'admin.php?page=lengow&tab=lengow_settings' ) ); ?>&action=download_all">
+							value="<?php echo esc_url( wp_nonce_url( admin_url( 'admin.php?page=lengow&tab=lengow_settings&action=download_all' ), 'lengow_download_logs' ) ); ?>">
 						<?php echo esc_html( $locale->t( 'global_setting.screen.download_all_files' ) ); ?>
 					</option>
 				<?php endif; ?>

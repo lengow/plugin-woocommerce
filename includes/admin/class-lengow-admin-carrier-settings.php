@@ -51,7 +51,12 @@ class Lengow_Admin_Carrier_Settings {
 		}
 		switch ( $action ) {
 			case 'process':
+				Lengow_Admin_Security::authorize_admin_post_process( 'lengow_carrier_settings_process' );
+				$configuration_keys = Lengow_Configuration::get_keys();
 				foreach ( $_POST as $key => $value ) {
+					if ( ! isset( $configuration_keys[ $key ] ) ) {
+						continue;
+					}
 					if ( 'on' === $value ) {
 						$value = 1;
 					}

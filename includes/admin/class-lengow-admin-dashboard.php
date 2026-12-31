@@ -37,7 +37,10 @@ class Lengow_Admin_Dashboard {
 		$locale          = new Lengow_Translation();
 		$merchant_status = Lengow_Sync::get_status_account();
 		if ( 'free_trial' === $merchant_status['type'] && $merchant_status['expired'] ) {
-			$refresh_status = admin_url( 'admin.php?action=dashboard_get_process&do_action=refresh_status' );
+			$refresh_status = wp_nonce_url(
+				admin_url( 'admin.php?action=dashboard_get_process&do_action=refresh_status' ),
+				'lengow_dashboard_refresh_status'
+			);
 			include_once 'views/dashboard/html-admin-status.php';
 		} else {
 			$plugin_data         = Lengow_Sync::get_plugin_data();
@@ -55,6 +58,7 @@ class Lengow_Admin_Dashboard {
 		if ( $action ) {
 			switch ( $action ) {
 				case 'refresh_status':
+					Lengow_Admin_Security::authorize_admin_get_process( 'lengow_dashboard_refresh_status' );
 					Lengow_Sync::get_status_account( true );
 					wp_redirect( admin_url( 'admin.php?page=lengow&tab=lengow_admin_dashboard' ) );
 					break;
@@ -67,6 +71,7 @@ class Lengow_Admin_Dashboard {
 	 * Process Post Parameters.
 	 */
 	public static function post_process() {
+		Lengow_Admin_Security::authorize_post_process();
 		$data   = array();
 		$action = isset( $_POST['do_action'] ) ? sanitize_text_field( $_POST['do_action'] ) : false;
 		if ( $action ) {
